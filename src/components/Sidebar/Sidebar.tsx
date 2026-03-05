@@ -88,7 +88,7 @@ const Sidebar: FC = () => {
       className="fixed left-[13%] top-0 bottom-0 w-20 hidden lg:flex flex-col items-center z-40 bg-offwhite"
     >
       {/* Vertical Timeline Line (Static background) */}
-      <div className="absolute top-0 bottom-0 w-[1px] bg-gray-200 left-1/2 -translate-x-1/2"></div>
+      <div className="absolute top-0 bottom-0 w-px bg-gray-200 left-1/2 -translate-x-1/2"></div>
 
       {/* FIXED PTIT Logo - Centered in Viewport */}
       <div className="absolute top-1/3 left-1/2 -translate-x-18 z-20 pointer-events-none">
