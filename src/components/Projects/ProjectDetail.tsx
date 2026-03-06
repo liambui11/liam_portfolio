@@ -46,7 +46,7 @@ const ProjectDetail: FC = () => {
       className="min-h-screen py-24 px-10 max-w-5xl mx-auto"
     >
       <button
-        onClick={() => navigate(-1)}
+        onClick={() => navigate("/")}
         className="mb-12 text-gray-500 hover:text-red transition-colors flex items-center gap-2 font-medium"
       >
         <ArrowLeft size={18} /> Back

@@ -3,6 +3,7 @@ import { type FC, useState, useRef, useLayoutEffect } from "react";
 import { Menu, X } from "lucide-react";
 import gsap from "gsap";
 import { personal } from "../../data/personal";
+import { useLocation, Link } from "react-router-dom";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -15,6 +16,8 @@ const navLinks = [
 const Nav: FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
+  const location = useLocation();
+  const isHome = location.pathname === "/";
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
@@ -46,6 +49,18 @@ const Nav: FC = () => {
     return () => ctx.revert();
   }, []);
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (isHome && href.startsWith("#")) {
+      e.preventDefault();
+      const id = href.replace("#", "");
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+      setIsOpen(false);
+    }
+  };
+
   return (
     <nav
       ref={navRef}
@@ -53,28 +68,30 @@ const Nav: FC = () => {
     >
       <div className="max-w-7xl mx-auto h-full flex items-center justify-between">
         {/* Logo */}
-        <a
-          href="#hero"
+        <Link
+          to="/#hero"
           className="font-serif text-xl text-black font-bold tracking-tight"
+          onClick={(e) => handleLinkClick(e, "#hero")}
         >
           {personal.nickname}Portfolio<span className="text-red">.</span>
-        </a>
+        </Link>
 
         {/* Desktop Links */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
-              href={link.href}
+              to={isHome ? link.href : `/${link.href}`}
               data-gsap="nav-link"
               className="relative text-[13px] font-semibold uppercase tracking-widest text-gray-700 hover:text-black transition-colors py-2"
+              onClick={(e) => handleLinkClick(e, link.href)}
             >
               {link.name}
               <span
                 data-gsap="nav-underline"
-                className="absolute bottom-0 left-0 w-full h-[2px] bg-red scale-x-0"
+                className="absolute bottom-0 left-0 w-full h-0.5 bg-red scale-x-0"
               ></span>
-            </a>
+            </Link>
           ))}
           <a
             href={`mailto:${personal.email}`}
@@ -102,14 +119,14 @@ const Nav: FC = () => {
       >
         <div className="flex flex-col items-center justify-center h-full gap-8 p-10">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.name}
-              href={link.href}
+              to={isHome ? link.href : `/${link.href}`}
               className="font-serif text-3xl text-black"
-              onClick={() => setIsOpen(false)}
+              onClick={(e) => handleLinkClick(e, link.href)}
             >
               {link.name}
-            </a>
+            </Link>
           ))}
           <a
             href={`mailto:${personal.email}`}

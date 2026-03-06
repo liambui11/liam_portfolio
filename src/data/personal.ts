@@ -9,7 +9,7 @@ export const personal: Personal = {
   year: "4th Year Undergraduate",
   role: "Frontend Developer",
   status: "Open to internships",
-  gpa: "3.6 / 4.0",
+  gpa: "3.58 / 4.0",
   location: "Ho Chi Minh City, Vietnam",
   email: "buikinhluan0101@gmail.com",
   github: "https://github.com/liambui11",
