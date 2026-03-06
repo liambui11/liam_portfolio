@@ -22,15 +22,16 @@ export interface SkillGroup {
 }
 
 export interface Project {
-  id: number
-  num: string
-  featured: boolean
-  title: string
-  description: string
-  stack: string[]
-  emoji: string
-  github: string
-  live: string
+  id: number;
+  num: string;
+  featured: boolean;
+  title: string;
+  description: string;
+  stack: string[];
+  emoji: string;
+  github: string;
+  live: string;
+  images?: string[];
 }
 
 export interface Achievement {
